@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unix Lab Notes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #c8c8c8;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    color: #1a1a1a;
+    padding: 30px 20px;
+  }
+
+  .doc-title {
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .page {
+    background: #fff;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    padding: 48px 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18), 0 1px 2px rgba(0,0,0,0.1);
+    border: 1px solid #bbb;
+    position: relative;
+    min-height: 400px;
+  }
+
+  .page-num {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+  }
+
+  .page-header {
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  h2 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    margin: 28px 0 12px 0;
+    color: #111;
+    letter-spacing: 0.5px;
+  }
+
+  .cmd-block {
+    margin-bottom: 22px;
+    padding-left: 4px;
+  }
+
+  .cmd-title {
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .cmd-number {
+    display: inline;
+  }
+
+  .cmd-row {
+    display: flex;
+    gap: 6px;
+    margin: 2px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .label {
+    font-weight: 700;
+    min-width: 70px;
+    flex-shrink: 0;
+  }
+
+  code, .code {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    background: #f5f5f5;
+    padding: 1px 5px;
+    border-radius: 2px;
+    border: 1px solid #ddd;
+  }
+
+  .output-box {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12.5px;
+    background: #f5f5f5;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    margin-top: 4px;
+    line-height: 1.7;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .script-block {
+    margin-bottom: 28px;
+  }
+
+  .script-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .task-desc {
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #333;
+  }
+
+  pre {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12.5px;
+    background: #f5f5f5;
+    border: 1px solid #ccc;
+    padding: 10px 14px;
+    margin: 6px 0;
+    line-height: 1.7;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 18px 0;
+  }
+
+  ul { padding-left: 20px; }
+  ul li { margin: 3px 0; font-size: 13.5px; line-height: 1.6; }
+
+  .end-note {
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-title">Unix Lab Notes — BCA 6th Semester</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="page-num">Page — 01</div>
+  <div class="page-header">Unix Commands with Uses, Syntax, Example and Output</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">1. pwd (Print Working Directory)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Shows the full path of the current directory.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>pwd</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ pwd</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>/home/Ubuntu</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">2. ls (List Files)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Displays files and folders in the current directory.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>ls</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ ls</code></div>
+    <div class="cmd-row"><span class="label">Output:</span></div>
+    <div class="output-box">Desktop  Documents  Downloads  Music  Pictures
+file1.txt  file2.txt  tridib.txt  tz.sh</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">3. ls -l (Long List)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Shows detailed information about files and folders.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>ls -l</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ ls -l</code></div>
+    <div class="cmd-row"><span class="label">Output:</span></div>
+    <div class="output-box">total 0
+drwxr-xr-x 2 ubuntu ubuntu  60 Apr 10 12:22 Desktop
+drwxr-xr-x 2 ubuntu ubuntu  40 Apr 10 17:48 Documents
+drwxr-xr-x 2 ubuntu ubuntu  40 Apr 10 17:48 Downloads
+drwxr-xr-x 2 ubuntu ubuntu  40 Apr 10 17:48 Music
+drwxr-xr-x 2 ubuntu ubuntu  40 Apr 10 17:48 Pictures
+-rw-rw-r-- 1 ubuntu ubuntu   0 Apr 10 19:37 file1.txt
+-rw-rw-r-- 1 ubuntu ubuntu   0 Apr 10 19:37 file2.txt
+drw-------  6 ubuntu ubuntu 120 Apr 10 18:02 snap
+-rw-rw-r-- 1 ubuntu ubuntu   0 Apr 10 19:37 trash
+-rw-rw-r-- 1 ubuntu ubuntu   0 Apr 10 19:37 tridib.sh</div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="page-num">Page — 02</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">4. ls -a (Show Hidden Files)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Display all files, including hidden files.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>ls -a</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ ls -a</code></div>
+    <div class="cmd-row"><span class="label">Output:</span></div>
+    <div class="output-box">.               .bashrc     .grfs       .sudo-as-admin-successful
+..              .cache      .local      Desktop    Music
+.bash_history   .config     .profile    Documents  Pictures
+.bash_logout    .gnupg      .ssh        Downloads  file1.txt</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">5. cd (Change Directory)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Changes from one directory to another.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>cd foldername</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ cd Documents</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Directory changed)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">6. mkdir (Make Directory)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Creates a new folder.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>mkdir directoryname</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ mkdir project</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (folder created)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">7. rmdir (Remove Empty Directory)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Deletes an empty folder.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>rmdir directoryname</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ rmdir test</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (folder removed)</div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="page-num">Page — 03</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">8. touch (Create File)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Creates a new empty file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>touch filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ touch notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (file created)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">9. cat (Display File Content)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Shows the content of a file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>cat filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ cat notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>Hello World</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">10. cp (Copy File)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Copies files or folders.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>cp source destination</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ cp file1.txt file2.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (file copied)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">11. mv (Move/Rename File)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Moves or renames files/folders.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>mv oldname newname</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ mv file1.txt file3.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (file renamed)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">12. rm (Remove File)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Deletes files.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>rm filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ rm notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (file deleted)</div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="page-num">Page — 04</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">13. rm -r (Remove Folder)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Deletes folders and their contents.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>rm -r directoryname</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ rm -r project</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (folder deleted)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">14. clear (Clear Screen)</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>clear</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ clear</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Screen cleared)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">15. date (Show Date)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Display and manipulate the system's date and time.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>date</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ date</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>Fri Apr 10 10:30:00 IST 2026</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">16. cal (Calendar)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Display formatted calendars in the terminal.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>cal</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ cal</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Monthly Calendar</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">17. head (First Lines)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Displays the first few lines of a file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>head filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ head notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> First 10 lines.</div>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="page-num">Page — 05</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">18. tail (Last Lines)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Displays the last few lines of a file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>tail filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ tail notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Last 10 lines.</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">19. wc (Word Count)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Count number of newlines, words, characters and bytes.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>wc filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ wc notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>10 50 300 notes.txt</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">20. sort (Sort Content)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Arrange lines of a text file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>sort filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ sort notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Sorted lines)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">21. chmod (Change Permission)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Changes the permissions of a file or directory.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>chmod permission file</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>chmod 777 test.sh</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Permission changed)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">22. chown (Change Owner)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Change the user and group ownership of files.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>chown owner filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ chown user1 file.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (ownership changed, no message shown)</div>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <div class="page-num">Page — 06</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">23. ln (Create Link)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Create a link to a file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>ln source-file link-name</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ ln file.txt link1.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (link created, no message shown)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">24. echo (Display Text)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Displays text or variables on the terminal.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>echo text</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ echo Hello World</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>Hello World</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">25. less (View File Page by Page)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Views file content page by page.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>less filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ less notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (File Content Shown)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">26. more (View File)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Displays file content screen by screen.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>more filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ more notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (File Content Shown)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">27. cmp (Compare Files)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Compare two files.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>cmp file1 file2</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ cmp a.txt b.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (difference shown)</div>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+  <div class="page-num">Page — 07</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">28. diff (Show File Difference)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Shows and compares files line by line.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>diff file1 file2</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ diff a.txt b.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Changed lines shown)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">29. patch (Apply Differences to Files)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Applies a diff file to update a target file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>patch original-file patch-file</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ patch file1.txt changes.diff</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>patching file file1.txt</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">30. ps (Process Status)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Displays information about active processes, including their status and PIDs.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>ps</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ ps</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Running Processes)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">31. top (System Processes)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Displays dynamic real time view of system processes and their resource usage.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>top</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ top</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Live process list)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">32. kill (Stop Process)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Terminates processes using their process IDs (PIDs).</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>kill PID</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ kill 1234</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> (Process terminated)</div>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page">
+  <div class="page-num">Page — 08</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">33. df (Disk Space)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Report the amount of disk space used.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>df -h</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ df -h</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Disk usage details</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">34. du (Directory Size)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Estimate and display the amount of disk space used by a folder.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>du -sh folder</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ du -sh project</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>20M project</code></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">35. history (Command History)</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>history</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ history</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Previous commands list</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">36. grep (Search Text)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Search for patterns in text files.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>grep word filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ grep hello notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Matching line</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">37. find (Find File)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Search for files and directories based on various attributes.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>find . -name filename</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ find . -name notes.txt</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> <code>./notes.txt</code></div>
+  </div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page">
+  <div class="page-num">Page — 09</div>
+
+  <div class="cmd-block">
+    <div class="cmd-title">38. ping (Check Network)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Tests connectivity with another host using ICMP echo requests.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>ping host</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ ping google.com</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Reply from server</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">39. tar (Archive File)</div>
+    <div class="cmd-row"><span class="label">Use:</span> Bundle multiple files and directories into a single archive file.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>tar -cvf file.tar folder</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ tar -cvf backup.tar docs</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Archive created</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">40. unzip (Extract Zip)</div>
+    <div class="cmd-row"><span class="label">Use:</span> List, test and extracts files from zip archives.</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>unzip file.zip</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ unzip test.zip</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Files extracted</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">41. passwd (Change Password)</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>passwd</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ passwd</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> Password updated</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cmd-block">
+    <div class="cmd-title">42. shutdown (Turn off System)</div>
+    <div class="cmd-row"><span class="label">Syntax:</span> <code>shutdown now</code></div>
+    <div class="cmd-row"><span class="label">Example:</span> <code>$ shutdown now</code></div>
+    <div class="cmd-row"><span class="label">Output:</span> System shutting down</div>
+  </div>
+</div>
+
+<!-- PAGE 10 -->
+<div class="page">
+  <div class="page-num">Page — 10</div>
+  <h2>Shell Scripts</h2>
+
+  <div class="script-block">
+    <div class="script-title">1. Display File Properties</div>
+    <div class="task-desc">Write a UNIX shell script that takes a file name as user input and displays the file properties such as size, last modified date and permissions.</div>
+    <pre>#!/bin/bash
+echo "Enter file name:"
+read filename
+if [ -f "$filename" ]
+then
+    echo "File Properties:"
+    ls -lh "$filename"
+else
+    echo "File does not exist."
+fi</pre>
+    <div class="cmd-row" style="margin-top:6px"><span class="label">Output:</span></div>
+    <div class="output-box">Enter file name:
+test.txt
+File Properties:
+-rw-r--r-- 1 user user 20K Apr 14 10:30 test.txt</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="script-block">
+    <div class="script-title">2. Check if File Exists</div>
+    <div class="task-desc">Write a shell script that checks if a file exists. If it exists, print "File exists"; otherwise, print "File does not exist."</div>
+    <pre>#!/bin/bash
+echo "Enter file name:"
+read filename
+if [ -f "$filename" ]
+then
+    echo "File exists."
+else
+    echo "File does not exist."
+fi</pre>
+    <div class="cmd-row" style="margin-top:6px"><span class="label">Output:</span></div>
+    <div class="output-box">Enter file name:
+filesh
+File exists.</div>
+  </div>
+</div>
+
+<!-- PAGE 11 -->
+<div class="page">
+  <div class="page-num">Page — 11</div>
+
+  <div class="script-block">
+    <div class="script-title">3. Create Directory, File and Write Content</div>
+    <div class="task-desc">Write a shell script to: Create a new directory · Change to that directory · Create a test file inside it · Write "Hello UNIX" into the file.</div>
+    <pre>#!/bin/bash
+mkdir mydirectory
+cd mydirectory
+echo "Hello UNIX" > file.txt
+echo "Task completed successfully."</pre>
+    <div class="cmd-row" style="margin-top:6px"><span class="label">Output:</span></div>
+    <div class="output-box">Task completed successfully.</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="script-block">
+    <div class="script-title">4. Create File, Write Content and Display It</div>
+    <div class="task-desc">Write a shell script that creates a new file, writes some content into the file and displays the content of the file.</div>
+    <pre>#!/bin/bash
+echo "Enter file name:"
+read filename
+echo "This is a sample text file." > $filename
+echo "Content of the file:"
+cat $filename</pre>
+    <div class="cmd-row" style="margin-top:6px"><span class="label">Output:</span></div>
+    <div class="output-box">Enter file name:
+myfile.txt
+Content of the file:
+This is a sample text file.</div>
+  </div>
+</div>
+
+<!-- PAGE 12 -->
+<div class="page">
+  <div class="page-num">Page — 12</div>
+
+  <div class="script-block">
+    <div class="script-title">5. Check if File Exists in Current Directory</div>
+    <div class="task-desc">Write a shell script that checks whether a file exists in the current directory. If it exists, print "File found"; otherwise, print "File not found".</div>
+    <pre>#!/bin/bash
+echo "Enter file name:"
+read filename
+if [ -f "$filename" ]
+then
+    echo "File found"
+else
+    echo "File not found"
+fi</pre>
+    <div class="cmd-row" style="margin-top:6px"><span class="label">Output:</span></div>
+    <div class="output-box">Enter file name:
+tb.sh
+File found</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="script-block">
+    <div class="script-title">6. Read File Line by Line and Print to Console</div>
+    <div class="task-desc">Write a shell script that opens a file for reading, reads the content line by line and prints it to the console.</div>
+    <pre>#!/bin/bash
+echo "Enter file name:"
+read filename
+while read line
+do
+    echo "$line"
+done &lt; $filename</pre>
+    <div class="cmd-row" style="margin-top:6px"><span class="label">Output:</span></div>
+    <div class="output-box">Enter file name:
+file.txt
+Hello Unix.</div>
+  </div>
+</div>
+
+<!-- PAGE 13 -->
+<div class="page">
+  <div class="page-num">Page — 13</div>
+
+  <div class="script-block">
+    <div class="script-title">7. Count Lines, Words and Characters in a File</div>
+    <div class="task-desc">Write a shell script that reads the content of a file and counts the number of lines, words and characters in the file.</div>
+    <pre>#!/bin/bash
+echo "Enter file name:"
+read filename
+if [ -f "$filename" ]
+then
+    echo "File statistics:"
+    wc $filename
+else
+    echo "File does not exist."
+fi</pre>
+    <div class="cmd-row" style="margin-top:6px"><span class="label">Output:</span></div>
+    <div class="output-box">Enter file name:
+example.txt
+File statistics:
+2 5 27 example.txt</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="script-block">
+    <div class="script-title">8. Copy Content of One File to Another</div>
+    <div class="task-desc">Write a shell script that copies the content of one file to another file. The script should prompt the user for the source and destination file names.</div>
+    <pre>#!/bin/bash
+echo "Enter source file name:"
+read source
+echo "Enter destination file name:"
+read destination
+if [ -f "$source" ]
+then
+    cp $source $destination
+    echo "File copied successfully."
+else
+    echo "Source file does not exist."
+fi</pre>
+  </div>
+</div>
+
+<!-- PAGE 14 -->
+<div class="page">
+  <div class="page-num">Page — 14</div>
+
+  <div class="script-block" style="margin-bottom:8px">
+    <div class="task-desc" style="font-style:normal; font-weight:600;">Output (Program 8 continued):</div>
+    <div class="output-box">Enter source file name:
+example.txt
+Enter destination file name:
+newfile.txt
+File copied successfully.</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="script-block">
+    <div class="script-title">9. File Permissions — chmod and chown</div>
+
+    <div class="task-desc">a) Create a file named mainfile.txt</div>
+    <pre>$ touch mainfile.txt</pre>
+
+    <div class="task-desc">b) Use chmod to give the owner read, write and execute permissions</div>
+    <pre>$ chmod 700 mainfile.txt</pre>
+
+    <div class="task-desc">c) Use ls -l to view permissions and explain each part of the output</div>
+    <pre>$ ls -l mainfile.txt</pre>
+    <div class="cmd-row"><span class="label">Output:</span></div>
+    <div class="output-box">-rwx------ 1 user user 0 Apr 20 10:30 mainfile.txt</div>
+
+    <br>
+    <div class="task-desc">d) Change the owner of the file using the chown command</div>
+    <pre>$ sudo chown newowner mainfile.txt</pre>
+  </div>
+
+  <div class="end-note">— End of Unix Lab Notes (14 Pages) —</div>
+</div>
+
+</body>
+</html>
